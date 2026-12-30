@@ -16,7 +16,7 @@ artifacts/
 *.db
 *.db-shm
 *.db-wal
-data/
+/data/
 logs/
 
 ## OS
