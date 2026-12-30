@@ -19,6 +19,9 @@ LABEL org.opencontainers.image.title="UT2004 Stats" \
       org.opencontainers.image.description="Match reports and leaderboards for an Unreal Tournament 2004 server" \
       org.opencontainers.image.source="https://github.com/danpowell88/ut2004-stats"
 
+# The .NET base image can lag behind Ubuntu security updates.
+RUN apt-get update && apt-get -y upgrade && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 COPY --from=build /app/publish .
 
